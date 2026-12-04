@@ -134,3 +134,41 @@ procurement-intelligence/
 ## Current status
 
 The repository starts with project documentation and planning artifacts. Implementation status will be updated as features and tests are completed. Do not interpret planned functionality as already implemented.
+
+
+## Local Windows setup
+
+1. Install Python 3.12 or newer.
+2. Open PowerShell in the repository directory.
+3. Create and activate a virtual environment:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+4. Install dependencies:
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+5. Run the application:
+
+```powershell
+streamlit run app.py
+```
+
+Streamlit opens the local application in your browser. The current UI is a scaffold; feature implementation is tracked in GitHub Issues.
+
+## Development checks
+
+```powershell
+pytest
+ruff check .
+```
+
+## Demo data
+
+Synthetic examples are stored in `sample_data/`. They are fabricated and must not be used as live supplier quotations.
