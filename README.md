@@ -75,30 +75,30 @@ See [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md), [docs/ROADMAP.md](docs/ROADMAP
 2. Open PowerShell in the repository directory.
 3. Create and activate a virtual environment:
 
-\`\`\`powershell
+```powershell
 py -3.12 -m venv .venv
 .\\.venv\\Scripts\\Activate.ps1
-\`\`\`
+```
 
 4. Install dependencies:
 
-\`\`\`powershell
+```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-\`\`\`
+```
 
 5. Run the application:
 
-\`\`\`powershell
+```powershell
 streamlit run app.py
-\`\`\`
+```
 
 ## Development checks
 
-\`\`\`powershell
+```powershell
 pytest
 ruff check .
-\`\`\`
+```
 
 ## Data privacy
 
