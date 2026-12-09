@@ -1,74 +1,91 @@
 # MVP Product Specification
 
-## Goal
-Build a local Windows tool that helps procurement specialists compare supplier price lists for dry construction mixes without confusing similar names with technical equivalence.
+## Product hypothesis
+Build a local-first Windows application that helps a construction procurement specialist manage the workflow from a material request to a reasoned comparison of supplier offers.
+
+The first interview (one respondent) indicates that the most painful recurring task is finding suppliers and collecting offers, not processing a large number of price-list rows. The respondent compares at least three offers, may contact 5–10 suppliers for unfamiliar materials, and may wait 2–3 days for replies. These are qualitative observations from one interview, not market-wide facts.
 
 ## Primary user
-Procurement specialist or analyst at a small construction company, distributor or building-materials retailer.
+Procurement specialist / supply manager at a construction company.
 
-## First product family
-Working hypothesis: cement-based tile adhesives. Validate this focus against 2–3 real anonymized supplier price lists before investing in category-specific parsing. Other dry mixes are outside the first MVP.
+## Core workflow
+1. Register a material request: requested product, required technical properties, quantity, unit, required date and notes.
+2. Maintain a manually curated supplier shortlist: supplier, categories, region, website/source URL, contact details and notes.
+3. Track outreach: request date, channel, status (planned/sent/replied/no response/declined), response date and follow-up notes.
+4. Capture supplier offers by XLSX/CSV import or manual entry.
+5. Link product and technical-document URLs to an offer; record source and review status.
+6. Normalize commercial fields and units without overwriting raw values.
+7. Compare product fit, technical attributes, price, availability, lead time, delivery, VAT, payment terms and minimum order quantity.
+8. Show 3–5 ranked comparison candidates with reasons, conflicts and unknowns. Ranking is a sorting aid, not an automatic award.
+9. Export an auditable XLSX comparison.
 
-## User stories
-1. Import supplier XLSX and CSV files and preview contents.
-2. Select a worksheet and map source columns to canonical fields.
-3. Inspect invalid rows without losing the rest of the import.
-4. See normalized names and package mass while retaining original values.
-5. Inspect suggested candidate matches and why they were suggested.
-6. See technical attributes marked match, conflict or unknown.
-7. Manually confirm or reject a candidate match.
-8. Compare prices per kg and, when conditions permit, estimated material cost per m².
-9. Export a reviewable XLSX report.
+## MVP scope
 
-## Functional requirements
-### Import
-- Accept .xlsx and .csv.
-- Excel worksheet selection and column mapping.
+### Supplier and sourcing workflow
+- Manual supplier directory with source URL, product categories, region and contact notes.
+- Material request record with quantity, unit, required properties and target date.
+- Outreach tracker with status and timestamps.
+- Reusable request-for-quotation text template; user copies/sends it manually.
+- No automatic supplier discovery, scraping or email sending in MVP.
+
+### Offer intake
+- XLSX and CSV import, worksheet selection, column mapping and preview.
+- Manual entry for small offers.
+- Row-level validation; invalid rows do not abort the whole import.
 - Preserve source filename, supplier, import timestamp and raw values.
-- Row-level errors; one malformed row must not abort valid rows.
+- Attach technical-document URLs and provenance; do not assume a URL proves a product attribute.
 
-### Normalization
-- Normalize whitespace, case, punctuation and known abbreviations.
-- Normalize package mass to kg while retaining source unit/value.
-- Never overwrite raw source fields.
-
-### Technical attributes
-Candidate attributes: binder/product type, C1/C2 class, T/E/F properties, S1/S2 deformability, application, substrates, tile type, consumption kg/m², layer thickness, package mass, manufacturer and referenced standard/document. Store provenance for each attribute. Do not infer missing properties.
-
-### Matching
-- Retrieval by exact article, saved alias, exact normalized name, RapidFuzz and optional TF-IDF char n-grams.
-- Attribute comparison uses match, conflict and unknown.
+### Product normalization and comparison
+- Common fields: source product name, article, manufacturer, category, package quantity/unit, offer price, currency, VAT status, price date, stock/availability, lead time, minimum order quantity, delivery cost, payment terms and source reference.
+- Category-specific technical attributes are configurable and must be defined only after selecting the first product family.
+- Attribute statuses: match, conflict, unknown. Unknown is never treated as match.
+- Candidate ranking may use identifiers, aliases and text similarity; technical compatibility is evaluated separately.
 - Critical conflicts prevent an equivalence recommendation.
-- Candidate score is a ranking signal, not a probability.
-- Human confirmation is mandatory; no automatic canonical-product merge.
+- Human review is mandatory; no automatic canonical-product merge or supplier selection.
 
-### Pricing
-- Price/kg = package price / package mass in kg.
-- Estimated material cost/m² = price/kg × consumption kg/m².
-- Show the m² estimate only when consumption and application conditions are comparable.
-- Preserve currency, VAT status, price date, minimum order quantity and delivery notes.
-- Unknown values remain unknown; never coerce them to zero.
+### Commercial comparison
+- Normalize prices only when units and package quantities are known.
+- Show delivery and other charges separately; calculate total offer cost only when the required inputs are available and comparable.
+- Preserve currency, VAT, date, minimum quantity and payment terms.
+- Do not silently convert missing values to zero.
+- Compare 3–5 offers where available; do not require a fixed number to use the application.
 
 ### Persistence and export
-SQLite local database. Track suppliers, import batches, raw products, canonical products, attributes, aliases, matches and price history. Export comparisons and explanation fields to XLSX.
+SQLite local database. Track requests, suppliers, outreach events, offers, source documents, product records, attributes, comparison decisions and offer history.
+Export a reviewable XLSX report with assumptions and missing data visible.
 
 ## Non-functional requirements
-- Windows-first local execution.
+- Windows-first local execution with Streamlit browser UI.
 - Supplier files remain on the user's machine.
-- No mandatory network calls, paid APIs or LLM services.
+- No paid APIs, external LLM services or mandatory network processing.
 - Business logic independent of Streamlit.
 - Unit and integration tests.
-- Benchmark target: 10,000 rows; record actual timings rather than promising a fixed SLA.
+- Public repository contains synthetic fixtures only.
 
 ## Out of scope
-Cloud SaaS, web scraping, ERP integrations, automated purchase orders, email, mobile app, automatic equivalence decisions and support for every construction-material category.
+- SaaS/cloud hosting and remote processing of confidential supplier files.
+- Web scraping or automated supplier discovery.
+- Automated email sending, inbox integration or follow-up sending.
+- ERP integrations, purchase orders and autonomous procurement decisions.
+- Automatic technical equivalence decisions.
+- Mobile app and support for every construction-material category at once.
+- ML models before representative manually labeled data exists.
 
-## Acceptance criteria
-- Two differently structured supplier files can be imported.
-- Original values remain accessible after normalization.
-- Attribute extraction reports unknowns rather than guessing.
-- Matching explanations expose technical conflicts.
-- User decisions persist across app restarts.
-- Price calculations validate units and required inputs.
-- XLSX export opens correctly in Excel.
+## Open product questions
+1. Which material category has the most frequent and painful sourcing/offer-comparison workflow?
+2. Which supplier-discovery steps can be supported without scraping or paid APIs?
+3. Which formats are actually received (email text, PDF, XLSX, CSV, web links)?
+4. Are delivery costs, VAT, payment terms and lead times consistently available?
+5. Does a manual supplier/outreach tracker save enough time to be useful?
+6. Which technical attributes require a datasheet or PТО/engineer review?
+
+## Acceptance criteria for the first usable prototype
+- User can create a material request.
+- User can add suppliers and track request/response status.
+- User can import at least two differently structured synthetic offers or enter them manually.
+- User can attach source and technical-document URLs.
+- User sees normalized commercial fields and explicit missing values.
+- Comparison shows price, delivery, terms and technical match/conflict/unknown explanations.
+- User retains final decision and can export the comparison to XLSX.
+- Data persists locally across app restarts.
 - README documents Windows setup and local launch.
