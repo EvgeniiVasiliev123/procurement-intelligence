@@ -1,7 +1,7 @@
-# Supplier and Procurement Workflow Discovery
+# Supplier, Procurement and Document Discovery
 
 ## Purpose
-Validate the product hypothesis before committing to a construction-material category or building automated supplier discovery. Current evidence comes from one interview only.
+Validate the product hypothesis and document-ingestion scope before committing to a construction-material category. Current evidence comes from one interview only.
 
 ## Interview evidence (one respondent)
 - Procurement tasks occur weekly.
@@ -12,6 +12,15 @@ Validate the product hypothesis before committing to a construction-material cat
 - Lowest price does not automatically win; quality/technical fit matters.
 - The respondent cannot provide company price lists, but can provide links to supplier technical documents.
 - This is a single qualitative interview; do not generalize to the whole market.
+
+## Document roles and formats to investigate
+| Role | Typical contents | Candidate formats |
+|---|---|---|
+| Request/specification | Requested items, quantity, unit, required properties, deadline | XLSX, DOCX, text-PDF |
+| Supplier offer/quotation | Product, article, price, package, VAT, stock, delivery, terms | XLSX, CSV, DOCX, text-PDF |
+| Technical passport/datasheet | Manufacturer, product identity, technical properties, usage limits | DOCX, text-PDF, supplier URL |
+
+For each example, record whether the PDF is text-based or scanned, whether tables span pages, whether the document is password-protected, and whether values are selectable/copyable.
 
 ## Next research steps
 - Interview 2–3 additional procurement specialists from different construction firms.
@@ -38,21 +47,20 @@ Validate the product hypothesis before committing to a construction-material cat
 | Manual effort | Approximate time by step |
 | Failure / uncertainty | Missing data, substitution, quality issue, delay |
 
+## Document sample audit
+For each permitted public or synthetic document, record:
+- Role, format, page/sheet count and language.
+- Text-based or scanned PDF.
+- Presence of tables, merged cells, multi-page tables, headers/footers.
+- Fields expected and whether they are visible in text extraction.
+- Source locator available (sheet/cell, PDF page/table, DOCX paragraph/table).
+- Parsing result, warnings and manually checked extraction quality.
+
 ## Supplier offer data audit
-When sample offers or public examples become available, record:
-- Supplier key and source URL.
-- Offer date and validity period.
-- Product name, article and manufacturer.
-- Category and technical attributes.
-- Package quantity and unit.
-- Price, currency, VAT status.
-- Availability, lead time and minimum order.
-- Delivery cost and payment terms.
-- Technical document URL and whether it was reviewed.
-- Missing, inconsistent or ambiguous fields.
+When sample offers or public examples become available, record supplier key, source URL, offer date/validity, product/article/manufacturer, package quantity/unit, price/currency/VAT, availability, lead time, minimum order, delivery, payment terms and technical document reference.
 
 ## Synthetic data
-Create fabricated RFQs and supplier offers in XLSX/CSV with different column names, units, missing fields, VAT states, delivery terms and product naming variants. Clearly label every fixture synthetic.
+Create fabricated requests, supplier offers and technical datasheets in XLSX/CSV, text-PDF and DOCX. Include different layouts, tables, paragraphs, missing/ambiguous values, multi-page PDF and at least one scanned-PDF-like unsupported fixture. Clearly label every fixture synthetic.
 
 ## Privacy
 Do not commit confidential supplier offers, company names, customer details, personal contacts or commercially sensitive prices. Real files stay local and private. Use public links only when their terms permit use; otherwise create synthetic examples.
